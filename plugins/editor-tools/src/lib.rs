@@ -27,6 +27,7 @@ impl Plugin for EditorTools {
         match id {
             "copy-relative" => features::copy_path::copy_relative(ctx)?,
             "copy-absolute" => features::copy_path::copy_absolute(ctx)?,
+            "copy-quoted-absolute" => features::copy_path::copy_quoted_absolute(ctx)?,
             "open-file" => features::external_editor::open_file(ctx)?,
             "open-project" => features::external_editor::open_project(ctx)?,
             _ => return Err(Error::NotFound(format!("未知命令：{id}"))),

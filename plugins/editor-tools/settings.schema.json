@@ -6,6 +6,12 @@
       "group": "复制路径与行号",
       "default": false
     },
+    "copyQuotedAbsolutePathEnabled": {
+      "type": "boolean",
+      "title": "启用复制绝对路径（双引号）",
+      "group": "复制路径与行号",
+      "default": false
+    },
     "copyPathEnabled": {
       "type": "boolean",
       "title": "启用复制相对路径",

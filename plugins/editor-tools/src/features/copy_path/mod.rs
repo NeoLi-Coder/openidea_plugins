@@ -14,6 +14,25 @@ pub(crate) fn copy_absolute(ctx: &Invocation) -> Result<(), Error> {
     copy(ctx, false)
 }
 
+/// 从项目树选中项复制带双引号的绝对路径（不含行号），多选时每行一个。
+pub(crate) fn copy_quoted_absolute(ctx: &Invocation) -> Result<(), Error> {
+    settings::require_enabled("copyQuotedAbsolutePathEnabled", "复制绝对路径（双引号）")?;
+    let paths = ctx.selected_paths();
+    if paths.is_empty() {
+        return Err("请先选择文件或文件夹。".into());
+    }
+    let formatted = format_quoted_paths(&paths);
+    host::copy_to_clipboard(&formatted)
+}
+
+fn format_quoted_paths(paths: &[String]) -> String {
+    paths
+        .iter()
+        .map(|path| format!("\"{}\"", reference_path(path, None)))
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
 fn copy(ctx: &Invocation, relative: bool) -> Result<(), Error> {
     // 旧总开关的键保留给相对路径，延续用户此前勾选的状态；绝对路径单独控制。
     if relative {
